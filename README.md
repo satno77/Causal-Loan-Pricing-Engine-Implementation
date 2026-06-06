@@ -15,14 +15,14 @@ A naive predictive model will conclude: *"High interest rates cause defaults. We
 
 The model completely misses the real-world **Selection Bias**: Loan officers historically gave low rates to wealthy, older customers (low baseline risk) and punished young, over-leveraged customers with high rates. Standard ML learns the bias, not the true causal elasticity of the price. 
 
-## 💡 The Solution: Prescriptive Causal AI
-To build a true Dynamic Pricing Engine, we must shift from Predictive ML to **Causal ML** ($E[Y|do(T), X]$). 
+## The Solution: Prescriptive Causal AI
+To build a true Dynamic Pricing Engine, we must shift from Predictive ML to **Causal ML**. 
 
 This project utilizes a **Double Machine Learning (DML)** architecture to strip away historical bias, calculate the *Individualized Treatment Effect (CATE)* of interest rate changes, and **prescribe the mathematically optimal price** to maximize expected profit.
 
 ---
 
-## 📊 Dataset & Causal Engineering
+## Dataset & Causal Engineering
 To prove the engine works, I used the famous Kaggle **"Give Me Some Credit"** dataset. However, observational datasets lack ground truth for causal effects. To fix this, I engineered a synthetic experiment:
 1. **Injected Confounding:** I mathematically forced a rule where wealthy, older customers received lower interest rates (creating selection bias).
 2. **Injected CATE (Ground Truth):** I engineered a true causal effect where default risk increases with the interest rate, but customers with high credit utilization are far more sensitive to rate hikes.
@@ -31,7 +31,7 @@ By engineering the hidden truth, I could validate that the Causal Engine success
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 The pipeline is divided into five core steps:
 
 1. **Data Ingestion & Confounder Injection:** Loading real data and applying the selection bias.
@@ -44,7 +44,7 @@ The pipeline is divided into five core steps:
 
 ---
 
-## 🏆 Business Results: Dynamic Pricing in Action
+## Business Results: Dynamic Pricing in Action
 
 By passing new customers through the Prescriptive Optimizer, the engine translates causal math into direct Business ROI. 
 
